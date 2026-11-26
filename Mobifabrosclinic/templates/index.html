@@ -1,0 +1,535 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}MobiFabros-Clinic{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center mt-5">
+          <div class="col-lg-6">
+            <div class="hero-content">
+              <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
+                <div class="badge-item">
+                  <i class="bi bi-shield-check"></i>
+                  <span>Trusted Care</span>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-clock"></i>
+                  <span>Community Support</span>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-star-fill"></i>
+                  <span>Patient-First</span>
+                </div>
+              </div>
+
+              <h1 data-aos="fade-right" data-aos-delay="300">
+                Quality <span class="highlight">Healthcare</span> Close to Home
+              </h1>
+
+              <p class="hero-description" data-aos="fade-right" data-aos-delay="400">
+                No one should have to travel far for great care. Mobifabros Clinic brings trusted, affordable medical services right to our community, keeping you and your family healthy and strong.
+              </p>
+
+              <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
+                <a href="{% url 'appointment' %}" class="btn btn-primary">Book Appointment</a>
+                <a href="{% url 'contact' %}" class="btn btn-primary">Talk to a Doctor</a>
+              </div>
+
+              <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">
+                <div class="emergency-icon">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div class="emergency-info">
+                  <small>Clinic Helpline</small>
+                  <strong>+254 114 376 853</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+              <div class="main-image">
+                <img src="{% static 'assets/img/mbogi.jpeg' %}" alt="Modern Healthcare Facility" class="img-fluid">
+                <div class="floating-card appointment-card">
+                  <div class="card-icon">
+                    <i class="bi bi-calendar-check"></i>
+                  </div>
+                  <div class="card-content">
+                    <h6>Next Available</h6>
+                    <p>Open Today</p>
+                    <small>Family Care Team</small>
+                  </div>
+                </div>
+                <div class="floating-card rating-card">
+                  <div class="card-content">
+                    <div class="rating-stars">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <h6>Trusted</h6>
+                    <small>Community Clinic</small>
+                  </div>
+                </div>
+              </div>
+              <div class="background-elements">
+                <div class="element element-1"></div>
+                <div class="element element-2"></div>
+                <div class="element element-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- Home About Section -->
+    <section id="home-about" class="home-about section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
+            <div class="about-content">
+              <h2 class="section-heading">Compassionate Care for Rural Families</h2>
+              <p class="lead-text">At Mobifabros Clinic, we believe that getting quality medical care shouldn't mean traveling long distances or facing complicated hurdles.</p>
+
+              <p>We understand the everyday health challenges faced by rural communities. Our practice is rooted in listening, understanding, and providing reliable medical support for people of all ages—from routine check-ups to family health guidance.</p>
+
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="1200"
+                    data-purecounter-duration="1"></div>
+                  <div class="stat-label">Patients Served</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="100"
+                    data-purecounter-duration="1"></div>
+                  <div class="stat-label">% Community Focused</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="6"
+                    data-purecounter-duration="1"></div>
+                  <div class="stat-label">Days Open Weekly</div>
+                </div>
+              </div>
+
+              <div class="cta-section">
+                <a href="{% url 'about' %}" class="btn-primary">Learn More About Us</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="about-visual">
+              <div class="main-image">
+                <img src="{% static 'assets/img/docs.jpeg' %}" alt="Modern medical facility" class="img-fluid">
+              </div>
+              <div class="floating-card">
+                <div class="card-content">
+                  <div class="icon">
+                    <i class="bi bi-heart-pulse"></i>
+                  </div>
+                  <div class="card-text">
+                    <h4>Reliable Health Support</h4>
+                    <p>Always here when your family needs us</p>
+                  </div>
+                </div>
+              </div>
+              <div class="experience-badge">
+                <div class="badge-content">
+                  <span class="years">Care</span>
+                  <span class="text">Close to Home</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Home About Section -->
+
+    <!-- Featured Departments Section -->
+    <section id="featured-departments" class="featured-departments section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Our Core Departments</h2>
+        <p>Essential healthcare services tailored specifically for rural families and individuals</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row g-5">
+
+          <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="100">
+            <div class="specialty-card">
+              <div class="specialty-content">
+                <div class="specialty-meta">
+                  <span class="specialty-label">Everyday Care</span>
+                </div>
+                <h3>General Family Practice</h3>
+                <p>Comprehensive consultations, routine health assessments, and treatment for everyday illnesses to keep every member of the household healthy.</p>
+                <div class="specialty-features">
+                  <span><i class="bi bi-check-circle-fill"></i>Routine Check-ups & Consultations</span>
+                  <span><i class="bi bi-check-circle-fill"></i>Chronic Disease Monitoring</span>
+                </div>
+                <a href="{% url 'departments' %}" class="specialty-link">
+                  Explore General Practice <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+              <div class="specialty-visual">
+                <img src="{% static 'assets/img/health/cardiology-1.webp' %}" alt="General Family Practice" class="img-fluid">
+                <div class="visual-overlay">
+                  <i class="bi bi-heart-pulse"></i>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Specialty Card -->
+
+          <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="200">
+            <div class="specialty-card">
+              <div class="specialty-content">
+                <div class="specialty-meta">
+                  <span class="specialty-label">Family Health</span>
+                </div>
+                <h3>Maternal & Child Health</h3>
+                <p>Dedicated support for expectant mothers and routine immunizations to protect infants and children against preventable childhood diseases.</p>
+                <div class="specialty-features">
+                  <span><i class="bi bi-check-circle-fill"></i>Antenatal & Postnatal Care</span>
+                  <span><i class="bi bi-check-circle-fill"></i>Child Immunizations & Growth Tracking</span>
+                </div>
+                <a href="{% url 'departments' %}" class="specialty-link">
+                  Explore Maternal & Child <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+              <div class="specialty-visual">
+                <img src="{% static 'assets/img/health/neurology-4.webp' %}" alt="Maternal and Child Health" class="img-fluid">
+                <div class="visual-overlay">
+                  <i class="bi bi-shield-plus"></i>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Specialty Card -->
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="department-highlight">
+              <div class="highlight-icon">
+                <i class="bi bi-search"></i>
+              </div>
+              <h4>Diagnostics & Lab</h4>
+              <p>Fast, accurate on-site laboratory testing so doctors can diagnose conditions quickly without unnecessary travel.</p>
+              <ul class="highlight-list">
+                <li>Malaria & Typhoid Testing</li>
+                <li>Blood Sugar Screening</li>
+                <li>Urinalysis & Vitals</li>
+              </ul>
+              <a href="{% url 'departments' %}" class="highlight-cta">Learn More</a>
+            </div>
+          </div><!-- End Department Highlight -->
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="department-highlight">
+              <div class="highlight-icon">
+                <i class="bi bi-medkit"></i>
+              </div>
+              <h4>Urgent Care & First Aid</h4>
+              <p>Reliable medical assistance for sudden injuries, minor trauma, and acute health flare-ups.</p>
+              <ul class="highlight-list">
+                <li>Minor Injury Care</li>
+                <li>Wound Dressing</li>
+                <li>Outpatient Stabilization</li>
+              </ul>
+              <a href="{% url 'departments' %}" class="highlight-cta">Learn More</a>
+            </div>
+          </div><!-- End Department Highlight -->
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="department-highlight">
+              <div class="highlight-icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <h4>Community Outreach</h4>
+              <p>Bringing basic health screenings, wellness talks, and preventive care directly to local villages.</p>
+              <ul class="highlight-list">
+                <li>Mobile Health Camps</li>
+                <li>Hygiene & Nutrition Education</li>
+                <li>Family Wellness Support</li>
+              </ul>
+              <a href="{% url 'departments' %}" class="highlight-cta">Learn More</a>
+            </div>
+          </div><!-- End Department Highlight -->
+
+        </div>
+
+        <div class="emergency-banner" data-aos="fade-up" data-aos-delay="400">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <div class="emergency-content">
+                <h3>Need to Speak With a Healthcare Provider?</h3>
+                <p>We are ready to assist you with inquiries, appointments, and medical advice. Get in touch with us today.</p>
+              </div>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="tel:+254114376853" class="emergency-btn">
+                <i class="bi bi-telephone-fill"></i>
+                Call Us: +254 114 376 853
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Featured Departments Section -->
+
+    <!-- Featured Services Section -->
+    <section id="featured-services" class="featured-services section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Our Services</h2>
+        <p>Accessible medical services built around the real needs of our community</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row g-0">
+
+          <div class="col-lg-8" data-aos="fade-right" data-aos-delay="200">
+            <div class="featured-service-main">
+              <div class="service-image-wrapper">
+                <img src="{% static 'assets/img/health/consultation-4.webp' %}" alt="Premier Healthcare Services" class="img-fluid"
+                  loading="lazy">
+                <div class="service-overlay">
+                  <div class="service-badge">
+                    <i class="bi bi-heart-pulse"></i>
+                    <span>Family Care</span>
+                  </div>
+                </div>
+              </div>
+              <div class="service-details">
+                <h2>Trusted Care for Every Generation</h2>
+                <p>From children to grandparents, we provide comprehensive health check-ups, treatments, and wellness advice designed to keep your family strong and supported.</p>
+                <a href="{% url 'services' %}" class="main-cta">Explore All Services</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4" data-aos="fade-left" data-aos-delay="300">
+            <div class="services-sidebar">
+
+              <div class="service-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="service-icon-wrapper">
+                  <i class="bi bi-house-heart"></i>
+                </div>
+                <div class="service-info">
+                  <h4>General Consultation</h4>
+                  <p>Professional diagnosis and personalized treatment for everyday illnesses and health concerns.</p>
+                  <a href="{% url 'services' %}" class="service-link">Learn More</a>
+                </div>
+              </div>
+
+              <div class="service-item" data-aos="fade-up" data-aos-delay="500">
+                <div class="service-icon-wrapper">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <div class="service-info">
+                  <h4>Maternal & Child Health</h4>
+                  <p>Antenatal check-ups, postnatal guidance, and routine immunizations for healthy babies.</p>
+                  <a href="{% url 'services' %}" class="service-link">Learn More</a>
+                </div>
+              </div>
+
+              <div class="service-item" data-aos="fade-up" data-aos-delay="600">
+                <div class="service-icon-wrapper">
+                  <i class="bi bi-file-medical"></i>
+                </div>
+                <div class="service-info">
+                  <h4>Diagnostic Lab</h4>
+                  <p>Reliable on-site laboratory testing for fast results and prompt medical treatment.</p>
+                  <a href="{% url 'services' %}" class="service-link">Learn More</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <div class="specialties-grid" data-aos="fade-up" data-aos-delay="300">
+          <div class="row align-items-center">
+
+            <div class="col-lg-3 col-md-6">
+              <div class="specialty-card">
+                <div class="specialty-image">
+                  <img src="{% static 'assets/img/health/maternal-2.webp' %}" alt="Maternal Care" class="img-fluid" loading="lazy">
+                </div>
+                <div class="specialty-content">
+                  <h5>Maternal Care</h5>
+                  <span>Support for expectant mothers</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="specialty-card">
+                <div class="specialty-image">
+                  <img src="{% static 'assets/img/health/vaccination-3.webp' %}" alt="Vaccination" class="img-fluid" loading="lazy">
+                </div>
+                <div class="specialty-content">
+                  <h5>Immunization</h5>
+                  <span>Childhood vaccine programs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="specialty-card">
+                <div class="specialty-image">
+                  <img src="{% static 'assets/img/health/emergency-1.webp' %}" alt="Emergency Care" class="img-fluid" loading="lazy">
+                </div>
+                <div class="specialty-content">
+                  <h5>Urgent Assistance</h5>
+                  <span>Prompt first aid &amp; care</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="specialty-card">
+                <div class="specialty-image">
+                  <img src="{% static 'assets/img/health/facilities-6.webp' %}" alt="Advanced Tech" class="img-fluid" loading="lazy">
+                </div>
+                <div class="specialty-content">
+                  <h5>Community Health</h5>
+                  <span>Outreach &amp; health education</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Featured Services Section -->
+
+    <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="700">
+      <a href="{% url 'departments' %}" class="btn-view-all">
+        View All Departments
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section light-background">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="hero-content">
+          <div class="row align-items-center">
+
+            <div class="col-lg-6">
+              <div class="content-wrapper" data-aos="fade-up" data-aos-delay="200">
+                <h1>Healthcare Built on Community and Trust</h1>
+                <p>We are dedicated to bringing reliable, affordable, and compassionate medical services right where you need them most—close to home.</p>
+
+                <div class="cta-wrapper">
+                  <a href="{% url 'appointment' %}" class="primary-cta">
+                    <span>Schedule Consultation</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                  <a href="{% url 'services' %}" class="secondary-cta">
+                    <span>Explore Services</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="image-container" data-aos="fade-left" data-aos-delay="300">
+                <img src="{% static 'assets/img/hall.jpeg' %}" alt="Medical Excellence" class="img-fluid">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="features-section">
+
+          <div class="row g-0">
+
+            <div class="col-lg-4">
+              <div class="feature-block" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon">
+                  <i class="bi bi-house-heart"></i>
+                </div>
+                <h3>Close to Home</h3>
+                <p>No long journeys required. We are right here in the community, ready to serve you and your neighbors.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="feature-block" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-icon">
+                  <i class="bi bi-clock"></i>
+                </div>
+                <h3>Reliable Availability</h3>
+                <p>Open Monday through Saturday with dedicated care, friendly faces, and support you can count on.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="feature-block" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-icon">
+                  <i class="bi bi-people"></i>
+                </div>
+                <h3>Caring Professionals</h3>
+                <p>Treating every patient with genuine empathy, dignity, and respect like a member of our own family.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="contact-block">
+          <div class="row">
+
+            <div class="col-lg-8">
+              <div class="contact-content" data-aos="fade-up" data-aos-delay="200">
+                <h2>Have Questions or Need an Appointment?</h2>
+                <p>Reach out to us today or visit the clinic in person. Our doors are always open to you and your family.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="contact-actions" data-aos="fade-up" data-aos-delay="300">
+                <a href="tel:+254114376853" class="emergency-call">
+                  <i class="bi bi-telephone"></i>
+                  <span>+254 114 376 853</span>
+                </a>
+                <a href="{% url 'contact' %}" class="contact-link">Contact Us</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Call To Action Section -->
+{% endblock %}

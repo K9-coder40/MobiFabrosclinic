@@ -1,0 +1,399 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Departments - MobiFabros-Clinic{% endblock %}
+
+{% block content %}
+
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1 class="heading-title">Our Departments</h1>
+              <p class="mb-0">
+                Bringing essential medical care closer to home. Explore our core clinical departments tailored to meet the everyday health and wellness needs of our community.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Departments</li>
+          </ol>
+        </div>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <!-- Departments Tabs Section -->
+    <section id="departments-tabs" class="departments-tabs section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="medical-specialties">
+          <div class="row">
+            <div class="col-12">
+              <div class="specialty-navigation">
+                <div class="nav nav-pills d-flex" id="specialty-tabs" role="tablist" data-aos="fade-up"
+                  data-aos-delay="400">
+                  <a class="nav-link department-tab active" id="general-tab" data-bs-toggle="pill"
+                    href="#departments-tabs-general" role="tab" aria-controls="departments-tabs-general"
+                    aria-selected="true" data-aos="fade-up" data-aos-delay="100">General Practice</a>
+                  <a class="nav-link department-tab" id="maternal-tab" data-bs-toggle="pill"
+                    href="#departments-tabs-maternal" role="tab" aria-controls="departments-tabs-maternal"
+                    aria-selected="false" data-aos="fade-up" data-aos-delay="150">Maternal & Child</a>
+                  <a class="nav-link department-tab" id="lab-tab" data-bs-toggle="pill"
+                    href="#departments-tabs-lab" role="tab" aria-controls="departments-tabs-lab"
+                    aria-selected="false" data-aos="fade-up" data-aos-delay="200">Diagnostics & Lab</a>
+                  <a class="nav-link department-tab" id="urgent-tab" data-bs-toggle="pill"
+                    href="#departments-tabs-urgent" role="tab" aria-controls="departments-tabs-urgent"
+                    aria-selected="false" data-aos="fade-up" data-aos-delay="250">Urgent Care</a>
+                  <a class="nav-link department-tab" id="outreach-tab" data-bs-toggle="pill"
+                    href="#departments-tabs-outreach" role="tab" aria-controls="departments-tabs-outreach"
+                    aria-selected="false" data-aos="fade-up" data-aos-delay="300">Community Outreach</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="tab-content department-content" id="specialty-content" data-aos="fade-up"
+                data-aos-delay="500">
+
+                <!-- General Practice Tab -->
+                <div class="tab-pane fade show active" id="departments-tabs-general" role="tabpanel"
+                  aria-labelledby="general-tab">
+                  <div class="row department-layout">
+                    <div class="col-lg-4 order-lg-2">
+                      <div class="department-image">
+                        <img src="{% static 'assets/img/health/neurology-3.webp' %}" alt="General Practice Department" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-8 order-lg-1">
+                      <div class="department-info">
+                        <h2 class="department-title">General Family Practice</h2>
+                        <p class="department-description">Your first point of contact for everyday health. We provide comprehensive consultations, chronic disease monitoring, and preventive health guidance for every member of the family.</p>
+
+                        <div class="row mt-4">
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-stethoscope"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Routine Check-ups</h4>
+                                <p>Regular wellness assessments to catch health issues early and keep your family strong.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-pills"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Common Illness Treatment</h4>
+                                <p>Fast and reliable diagnosis and treatment for everyday ailments like flu, infections, and fevers.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-heartbeat"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Chronic Care</h4>
+                                <p>Continuous, supportive management for conditions such as hypertension and diabetes.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-file-medical"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Personalized Care Plans</h4>
+                                <p>Tailored medical advice and health management plans designed for rural living.</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End General Practice Tab -->
+
+                <!-- Maternal & Child Tab -->
+                <div class="tab-pane fade" id="departments-tabs-maternal" role="tabpanel" aria-labelledby="maternal-tab">
+                  <div class="row department-layout">
+                    <div class="col-lg-4 order-lg-2">
+                      <div class="department-image">
+                        <img src="assets/img/health/surgery-2.webp" alt="Maternal & Child Health" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-8 order-lg-1">
+                      <div class="department-info">
+                        <h2 class="department-title">Maternal & Child Health Department</h2>
+                        <p class="department-description">Safeguarding the health of mothers and little ones. We provide compassionate support from pregnancy through childhood development.</p>
+
+                        <div class="row mt-4">
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-baby"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Antenatal Care</h4>
+                                <p>Dedicated health monitoring and guidance for expectant mothers for safe pregnancies.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-shield-alt"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Child Immunizations</h4>
+                                <p>Routine vaccinations protecting infants and children against preventable diseases.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-child"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Growth Monitoring</h4>
+                                <p>Tracking child development, nutritional support, and vitamin supplementation.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-hands-helping"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Postnatal Support</h4>
+                                <p>Guidance and care for mothers and newborns following delivery.</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Maternal & Child Tab -->
+
+                <!-- Diagnostics & Lab Tab -->
+                <div class="tab-pane fade" id="departments-tabs-lab" role="tabpanel" aria-labelledby="lab-tab">
+                  <div class="row department-layout">
+                    <div class="col-lg-4 order-lg-2">
+                      <div class="department-image">
+                        <img src="assets/img/health/dermatology-1.webp" alt="Diagnostics & Lab" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-8 order-lg-1">
+                      <div class="department-info">
+                        <h2 class="department-title">Diagnostics & Laboratory Services</h2>
+                        <p class="department-description">Accurate and timely testing right on-site so doctors can diagnose conditions quickly without requiring unnecessary travel.</p>
+
+                        <div class="row mt-4">
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-tint"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Blood Tests</h4>
+                                <p>Quick screening for malaria, typhoid, blood sugar levels, and complete blood counts.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-flask"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Urinalysis & Diagnostics</h4>
+                                <p>Essential lab tests to identify infections and monitor organ health accurately.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-chart-line"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Vital Screening</h4>
+                                <p>Blood pressure, BMI, and metabolic assessments for early detection.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-clock"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Fast Results</h4>
+                                <p>Quick turnaround times to ensure treatment starts promptly.</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Diagnostics & Lab Tab -->
+
+                <!-- Urgent Care Tab -->
+                <div class="tab-pane fade" id="departments-tabs-urgent" role="tabpanel"
+                  aria-labelledby="urgent-tab">
+                  <div class="row department-layout">
+                    <div class="col-lg-4 order-lg-2">
+                      <div class="department-image">
+                        <img src="assets/img/health/pediatrics-4.webp" alt="Urgent Care" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-8 order-lg-1">
+                      <div class="department-info">
+                        <h2 class="department-title">Urgent Care & First Aid</h2>
+                        <p class="department-description">Reliable medical assistance for sudden injuries, minor trauma, and acute health flare-ups when you need prompt attention.</p>
+
+                        <div class="row mt-4">
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-medkit"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Minor Injury Care</h4>
+                                <p>Wound cleaning, stitches, bandaging, and minor trauma treatment.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-bolt"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Acute Symptom Relief</h4>
+                                <p>Immediate stabilization and treatment for sudden high fevers, severe pain, or allergic reactions.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-ambulance"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Emergency Triage</h4>
+                                <p>Initial assessment and stabilization before referral to specialized facilities if needed.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-user-nurse"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Nursing Support</h4>
+                                <p>Dedicated injection, dressing, and outpatient observation services.</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Urgent Care Tab -->
+
+                <!-- Community Outreach Tab -->
+                <div class="tab-pane fade" id="departments-tabs-outreach" role="tabpanel"
+                  aria-labelledby="outreach-tab">
+                  <div class="row department-layout">
+                    <div class="col-lg-4 order-lg-2">
+                      <div class="department-image">
+                        <img src="assets/img/health/cardiology-3.webp" alt="Community Health Outreach" class="img-fluid">
+                      </div>
+                    </div>
+                    <div class="col-lg-8 order-lg-1">
+                      <div class="department-info">
+                        <h2 class="department-title">Community Health & Outreach</h2>
+                        <p class="department-description">Taking healthcare beyond clinic walls. We work directly with rural villages to promote preventive wellness and health education.</p>
+
+                        <div class="row mt-4">
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-users"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Mobile Health Camps</h4>
+                                <p>Bringing basic screenings and doctor consultations directly to local neighborhoods.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-book-medical"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Health Education</h4>
+                                <p>Practical workshops on hygiene, sanitation, nutrition, and disease prevention.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-hands-helping"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Preventive Screening</h4>
+                                <p>Mass blood pressure and blood sugar checks for early community risk awareness.</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="service-item">
+                              <div class="service-icon">
+                                <i class="fas fa-home"></i>
+                              </div>
+                              <div class="service-content">
+                                <h4>Family Wellness Support</h4>
+                                <p>Building a healthier rural community through continuous support and guidance.</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Community Outreach Tab -->
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Departments Tabs Section -->
+  {% endblock %}
+
+ 

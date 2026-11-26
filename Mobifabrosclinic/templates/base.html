@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>{% block title %}MobiFabros-Clinic{% endblock %}</title>
+  <meta name="description" content="Mobifabros Clinic brings trusted, affordable medical services right to our community.">
+
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Header / Navigation -->
+  <header id="header" class="header fixed-top">
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex justify-content-between">
+        <div class="contact-info">
+          <i class="bi bi-envelope"><a href="mailto:info@mobifabrosclinic.com">info@mobifabrosclinic.com</a></i>
+          <i class="bi bi-phone ms-4"><span>+254 114 376 853</span></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="branding d-flex align-items-center">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="{% url 'index' %}" class="logo d-flex align-items-center">
+          <h1 class="sitename">MobiFabros-Clinic</h1>
+        </a>
+
+        <!-- Clean Django URL navigation (No more .html errors!) -->
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>Home</a></li>
+            <li><a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}class="active"{% endif %}>About</a></li>
+            <li><a href="{% url 'departments' %}" {% if request.resolver_match.url_name == 'departments' %}class="active"{% endif %}>Departments</a></li>
+            <li><a href="{% url 'services' %}" {% if request.resolver_match.url_name == 'services' %}class="active"{% endif %}>Services</a></li>
+            <li><a href="{% url 'appointment' %}" {% if request.resolver_match.url_name == 'appointment' %}class="active"{% endif %}>Appointment</a></li>
+            <li><a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}class="active"{% endif %}>Contact</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+        {% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      </div>
+    </div>
+  </header>
+  <!-- End Header -->
+
+  <!-- Main Dynamic Content Block -->
+  <main class="main flex-grow-1">
+    {% block content %}
+    <!-- Individual pages will inject their specific sections here -->
+    {% endblock %}
+  </main>
+
+<!-- Footer -->
+  <footer id="footer" class="footer footer-bg text-light py-5 mt-auto position-relative">
+    <div class="container footer-top position-relative" style="z-index: 2;">
+      <div class="row gy-4">
+        
+        <!-- About Column with Social Icons -->
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="{% url 'index' %}" class="logo d-flex align-items-center mb-3 text-decoration-none">
+            <span class="sitename text-primary fs-4 fw-bold">MobiFabros-Clinic</span>
+          </a>
+          <p class="text-dark">No one should have to travel far for great care. Mobifabros Clinic brings trusted, affordable medical services right to our community.</p>
+          
+          <!-- Social Links -->
+          <div class="social-links d-flex gap-2 mt-3">
+            <a href="#" class="d-flex align-items-center justify-content-center text-white rounded-circle bg-secondary bg-opacity-25" style="width: 36px; height: 36px;"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="d-flex align-items-center justify-content-center text-white rounded-circle bg-secondary bg-opacity-25" style="width: 36px; height: 36px;"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="d-flex align-items-center justify-content-center text-white rounded-circle bg-secondary bg-opacity-25" style="width: 36px; height: 36px;"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="d-flex align-items-center justify-content-center text-white rounded-circle bg-secondary bg-opacity-25" style="width: 36px; height: 36px;"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <!-- Useful Links Column -->
+        <div class="col-lg-4 col-md-3 footer-links ps-lg-5">
+          <h4 class="text-primary fs-6 fw-bold mb-3 text-uppercase tracking-wide" style="letter-spacing: 1px;">Useful Links</h4>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="{% url 'index' %}" class="text-danger">Home</a></li>
+            <li class="mb-2"><a href="{% url 'about' %}" class="text-danger">About us</a></li>
+            <li class="mb-2"><a href="{% url 'services' %}" class="text-danger">Services</a></li>
+            <li class="mb-2"><a href="{% url 'contact' %}" class="text-danger">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Us Column -->
+        <div class="col-lg-4 col-md-12 footer-contact text-center text-md-start">
+          <h4 class="text-primary fw-bold" style="letter-spacing: 1px;">Contact Us</h4>
+          <p class="text-white"><i class="bi bi-geo-alt-fill text-primary me-2"></i>Nairobi, Kenya</p>
+          <p class="text-white"><i class="bi bi-telephone-fill text-primary me-2"></i><strong>Phone:</strong> +254 114 376 853</p>
+          <p class="text-white"><i class="bi bi-envelope-fill text-primary me-2"></i><strong>Email:</strong> info@mobifabrosclinic.com</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Copyright Bar -->
+    <div class="container copyright text-center mt-5 pt-3 border-top border-secondary border-opacity-25 position-relative" style="z-index: 2;">
+      <p class="text-dark">&copy; <span>Copyright</span> <strong class="px-1 text-dark">MobiFabros-Clinic</strong> <span>All Rights Reserved</span></p>
+    </div>
+  </footer>
+  <!-- End Footer -->
+
+ <!-- Scroll Top -->
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+      <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+<!-- Vendor JS Files -->
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  
+  <!-- Load PureCounter BEFORE main.js -->
+  <script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+
+  <!-- Load main.js exactly once at the end -->
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>
