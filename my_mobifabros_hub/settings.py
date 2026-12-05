@@ -22,15 +22,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-0pe#=i@*&phg&1o@g5mi)sg88rfislt@*ahq=(7bwf@y=)y@2i'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-0pe#=i@*&phg&1o@g5mi)sg88rfislt@*ahq=(7bwf@y=)y@2i',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "mobifabrosclinic.onrender.com",
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://mobifabrosclinic.onrender.com",
 ]
 
 
@@ -44,7 +51,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'Mobifabrosclinic',
-   
 ]
 
 MIDDLEWARE = [
@@ -124,18 +130,39 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-STATIC_ROOT=BASE_DIR/'staticfiles'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
-# Email
+# Email (Django 6.1 MAILERS configuration)
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+_email_user = os.environ.get('EMAIL_HOST_USER', '').strip()
+_email_password = os.environ.get('EMAIL_HOST_PASSWORD', '').strip()
 
+if _email_user and _email_password:
+    MAILERS = {
+        'default': {
+            'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+            'OPTIONS': {
+                'host': os.environ.get('EMAIL_HOST', 'smtp.gmail.com').strip(),
+                'port': int(os.environ.get('EMAIL_PORT', 587)),
+                'use_tls': os.environ.get('EMAIL_USE_TLS', 'True').lower() == 'true',
+                'username': _email_user,
+                'password': _email_password,
+            },
+        },
+    }
+else:
+    MAILERS = {
+        'default': {
+            'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        },
+    }
+
+DEFAULT_FROM_EMAIL = os.environ.get(
+    'DEFAULT_FROM_EMAIL',
+    f'MobiFabros Clinic <{_email_user}>' if _email_user else 'webmaster@localhost',
+)
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",

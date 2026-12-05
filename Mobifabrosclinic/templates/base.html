@@ -5,8 +5,10 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="description" content="{% block meta_description %}MobiFabros Clinic — Quality medical care, departments, services, and online appointment booking.{% endblock %}">
+  <link rel="canonical" href="https://mobifabrosclinic.onrender.com{{ request.path }}">
   <title>{% block title %}MobiFabros-Clinic{% endblock %}</title>
-  <meta name="description" content="Mobifabros Clinic brings trusted, affordable medical services right to our community.">
+ 
 
   <!-- Favicons -->
   <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
@@ -25,6 +27,32 @@
 
   <!-- Main CSS File -->
   <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+  <style>
+    body.d-flex.flex-column.min-vh-100 > main.main {
+      padding-top: 115px;
+    }
+    .modal {
+      z-index: 2050 !important;
+    }
+    .modal-backdrop {
+      z-index: 2040 !important;
+    }
+    .modal [data-aos],
+    .modal.aos-animate {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .modal input,
+    .modal textarea,
+    .modal select,
+    .modal button {
+      pointer-events: auto !important;
+      user-select: text !important;
+    }
+  </style>
+
+  {% block extra_css %}{% endblock %}
 </head>
 
 <body class="d-flex flex-column min-vh-100">
@@ -46,7 +74,7 @@
           <h1 class="sitename">MobiFabros-Clinic</h1>
         </a>
 
-        <!-- Clean Django URL navigation (No more .html errors!) -->
+        <!-- Clean Django URL navigation -->
         <nav id="navmenu" class="navmenu">
           <ul>
             <li><a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>Home</a></li>
@@ -55,19 +83,12 @@
             <li><a href="{% url 'services' %}" {% if request.resolver_match.url_name == 'services' %}class="active"{% endif %}>Services</a></li>
             <li><a href="{% url 'appointment' %}" {% if request.resolver_match.url_name == 'appointment' %}class="active"{% endif %}>Appointment</a></li>
             <li><a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}class="active"{% endif %}>Contact</a></li>
+            {% if request.user.is_staff %}
+              <li><a href="{% url 'admin_dashboard' %}" {% if request.resolver_match.url_name == 'admin_dashboard' %}class="active"{% endif %}>Staff Portal</a></li>
+            {% endif %}
           </ul>
           <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
-        {% if messages %}
-  <div class="messages-container">
-    {% for message in messages %}
-      <div class="alert alert-{{ message.tags }}">
-        {{ message }}
-      </div>
-    {% endfor %}
-  </div>
-{% endif %}
-
       </div>
     </div>
   </header>
@@ -75,23 +96,34 @@
 
   <!-- Main Dynamic Content Block -->
   <main class="main flex-grow-1">
+    {% if messages %}
+      <div class="container mt-2 messages-container">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
     {% block content %}
     <!-- Individual pages will inject their specific sections here -->
     {% endblock %}
   </main>
 
-<!-- Footer -->
+  <!-- Footer -->
   <footer id="footer" class="footer footer-bg text-light py-5 mt-auto position-relative">
     <div class="container footer-top position-relative" style="z-index: 2;">
       <div class="row gy-4">
-        
+
         <!-- About Column with Social Icons -->
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="{% url 'index' %}" class="logo d-flex align-items-center mb-3 text-decoration-none">
             <span class="sitename text-primary fs-4 fw-bold">MobiFabros-Clinic</span>
           </a>
           <p class="text-dark">No one should have to travel far for great care. Mobifabros Clinic brings trusted, affordable medical services right to our community.</p>
-          
+
           <!-- Social Links -->
           <div class="social-links d-flex gap-2 mt-3">
             <a href="#" class="d-flex align-items-center justify-content-center text-white rounded-circle bg-secondary bg-opacity-25" style="width: 36px; height: 36px;"><i class="bi bi-twitter-x"></i></a>
@@ -109,6 +141,13 @@
             <li class="mb-2"><a href="{% url 'about' %}" class="text-danger">About us</a></li>
             <li class="mb-2"><a href="{% url 'services' %}" class="text-danger">Services</a></li>
             <li class="mb-2"><a href="{% url 'contact' %}" class="text-danger">Contact</a></li>
+            <li class="mb-2">
+              {% if request.user.is_staff %}
+                <a href="{% url 'admin_dashboard' %}" class="text-danger">Staff Dashboard</a>
+              {% else %}
+                <a href="{% url 'login' %}" class="text-danger">Staff Login</a>
+              {% endif %}
+            </li>
           </ul>
         </div>
 
@@ -130,25 +169,27 @@
   </footer>
   <!-- End Footer -->
 
- <!-- Scroll Top -->
+  <!-- Scroll Top -->
   <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
-      <i class="bi bi-arrow-up-short"></i>
+    <i class="bi bi-arrow-up-short"></i>
   </a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
 
-<!-- Vendor JS Files -->
+  <!-- Vendor JS Files -->
   <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
   <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
   <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
   <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
-  
+
   <!-- Load PureCounter BEFORE main.js -->
   <script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
 
   <!-- Load main.js exactly once at the end -->
   <script src="{% static 'assets/js/main.js' %}"></script>
+
+  {% block extra_js %}{% endblock %}
 
 </body>
 </html>

@@ -1,0 +1,320 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin dashboard-Mobifabrosclinic{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h2 class="fw-bold text-primary mb-0">MobiFabros Clinic — Admin Dashboard</h2>
+      <small class="text-muted">Manage appointments, patient messages, statuses, and replies</small>
+    </div>
+    <form method="post" action="{% url 'logout' %}" class="m-0">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-danger btn-sm fw-semibold">Logout</button>
+    </form>
+  </div>
+
+  <!-- Summary Metrics -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Total Appointments</div>
+          <div class="fs-3 fw-bold text-dark">{{ total_appointments }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Pending Appointments</div>
+          <div class="fs-3 fw-bold text-warning">{{ pending_appointments }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Confirmed Appointments</div>
+          <div class="fs-3 fw-bold text-success">{{ confirmed_appointments }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Unreplied Messages</div>
+          <div class="fs-3 fw-bold text-danger">{{ unread_messages }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search & Status Filter -->
+  <form method="get" action="{% url 'admin_dashboard' %}" class="card border-0 shadow-sm p-3 mb-4">
+    <div class="row g-2 align-items-center">
+      <div class="col-md-6">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by name, phone, email, department, doctor, or subject...">
+      </div>
+      <div class="col-md-3">
+        <select name="status" class="form-select">
+          <option value="">All Appointment Statuses</option>
+          <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>Pending</option>
+          <option value="Confirmed" {% if status_filter == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+          <option value="Completed" {% if status_filter == 'Completed' %}selected{% endif %}>Completed</option>
+          <option value="Cancelled" {% if status_filter == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+        </select>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">Reset</a>
+      </div>
+    </div>
+  </form>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-3" id="dashboardTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active fw-semibold" id="appointments-tab" data-bs-toggle="tab" data-bs-target="#appointments-pane" type="button" role="tab" aria-controls="appointments-pane" aria-selected="true">
+        Appointments ({{ appointments.count }})
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link fw-semibold" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages-pane" type="button" role="tab" aria-controls="messages-pane" aria-selected="false">
+        Contact Messages ({{ contact_messages.count }})
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="dashboardTabsContent">
+    <!-- Appointments Pane -->
+    <div class="tab-pane fade show active" id="appointments-pane" role="tabpanel" aria-labelledby="appointments-tab">
+      <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Patient</th>
+                <th>Contact</th>
+                <th>Date</th>
+                <th>Department / Doctor</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for appt in appointments %}
+                <tr>
+                  <td>
+                    <div class="fw-semibold">{{ appt.name }}</div>
+                    {% if appt.message %}
+                      <small class="text-muted d-block">{{ appt.message|truncatechars:65 }}</small>
+                    {% endif %}
+                    {% if appt.admin_reply %}
+                      <small class="text-success d-block"><strong>Reply:</strong> {{ appt.admin_reply|truncatechars:65 }}</small>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <div>{{ appt.phone }}</div>
+                    <small class="text-muted">{{ appt.email }}</small>
+                  </td>
+                  <td>{{ appt.date }}</td>
+                  <td>
+                    <div>{{ appt.department|default:"General" }}</div>
+                    <small class="text-muted">{{ appt.doctor|default:"Any Doctor" }}</small>
+                  </td>
+                  <td>
+                    {% if appt.status == "Confirmed" %}
+                      <span class="badge bg-success">Confirmed</span>
+                    {% elif appt.status == "Completed" %}
+                      <span class="badge bg-primary">Completed</span>
+                    {% elif appt.status == "Cancelled" %}
+                      <span class="badge bg-danger">Cancelled</span>
+                    {% else %}
+                      <span class="badge bg-warning text-dark">Pending</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#apptModal{{ appt.id }}">
+                        Update / Reply
+                      </button>
+                      {% if appt.whatsapp_url %}
+                        <a href="{{ appt.whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success">
+                          WhatsApp
+                        </a>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="6" class="text-center py-4 text-muted">No appointments found.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Messages Pane -->
+    <div class="tab-pane fade" id="messages-pane" role="tabpanel" aria-labelledby="messages-tab">
+      <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Sender</th>
+                <th>Subject &amp; Message</th>
+                <th>Received</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for msg in contact_messages %}
+                <tr>
+                  <td>
+                    <div class="fw-semibold">{{ msg.name }}</div>
+                    <small class="text-muted d-block">{{ msg.email }}</small>
+                    {% if msg.phone %}
+                      <small class="text-muted d-block">{{ msg.phone }}</small>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <div class="fw-semibold">{{ msg.subject|default:"No Subject" }}</div>
+                    <small class="text-muted d-block">{{ msg.message|truncatechars:80 }}</small>
+                    {% if msg.admin_reply %}
+                      <small class="text-success d-block"><strong>Reply:</strong> {{ msg.admin_reply|truncatechars:80 }}</small>
+                    {% endif %}
+                  </td>
+                  <td><small>{{ msg.created_at|date:"M d, Y H:i" }}</small></td>
+                  <td>
+                    {% if msg.is_replied %}
+                      <span class="badge bg-success">Replied</span>
+                    {% else %}
+                      <span class="badge bg-warning text-dark">Needs Reply</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#msgModal{{ msg.id }}">
+                        Reply
+                      </button>
+                      {% if msg.whatsapp_url %}
+                        <a href="{{ msg.whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success">
+                          WhatsApp
+                        </a>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="5" class="text-center py-4 text-muted">No contact messages yet.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Appointment Modals (outside tables and cards) -->
+{% for appt in appointments %}
+  <div class="modal fade" id="apptModal{{ appt.id }}" tabindex="-1" aria-labelledby="apptModalLabel{{ appt.id }}" aria-hidden="true">
+    <div class="modal-dialog">
+      <form method="post" action="{% url 'reply_appointment' appt.id %}" class="modal-content">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title" id="apptModalLabel{{ appt.id }}">Manage Appointment — {{ appt.name }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-2">
+            <strong>Date:</strong> {{ appt.date }} &bull; <strong>Phone:</strong> {{ appt.phone }} &bull; <strong>Email:</strong> {{ appt.email }}
+          </p>
+          {% if appt.message %}
+            <div class="p-2 bg-light rounded small mb-3">
+              <strong>Patient Note:</strong> {{ appt.message }}
+            </div>
+          {% endif %}
+          <div class="mb-3">
+            <label for="statusSelect{{ appt.id }}" class="form-label fw-semibold">Status</label>
+            <select id="statusSelect{{ appt.id }}" name="status" class="form-select">
+              <option value="Pending" {% if appt.status == 'Pending' %}selected{% endif %}>Pending</option>
+              <option value="Confirmed" {% if appt.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+              <option value="Completed" {% if appt.status == 'Completed' %}selected{% endif %}>Completed</option>
+              <option value="Cancelled" {% if appt.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label for="apptReply{{ appt.id }}" class="form-label fw-semibold">Reply Message (Emails Patient &amp; Saves Note)</label>
+            <textarea id="apptReply{{ appt.id }}" name="admin_reply" rows="4" class="form-control" placeholder="Enter appointment confirmation, time slot, or clinic instructions...">{{ appt.admin_reply|default:'' }}</textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endfor %}
+
+<!-- Contact Message Modals (outside tables and cards) -->
+{% for msg in contact_messages %}
+  <div class="modal fade" id="msgModal{{ msg.id }}" tabindex="-1" aria-labelledby="msgModalLabel{{ msg.id }}" aria-hidden="true">
+    <div class="modal-dialog">
+      <form method="post" action="{% url 'reply_contact_message' msg.id %}" class="modal-content">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title" id="msgModalLabel{{ msg.id }}">Reply to {{ msg.name }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="p-2 bg-light rounded small mb-3">
+            <strong>Subject:</strong> {{ msg.subject|default:"No Subject" }}<br>
+            {% if msg.phone %}<strong>Phone:</strong> {{ msg.phone }}<br>{% endif %}
+            <strong>Message:</strong> {{ msg.message }}
+          </div>
+          <div class="mb-2">
+            <label for="msgReply{{ msg.id }}" class="form-label fw-semibold">Your Reply (Sent to {{ msg.email }})</label>
+            <textarea id="msgReply{{ msg.id }}" name="admin_reply" rows="4" class="form-control" required placeholder="Type your response here...">{{ msg.admin_reply|default:'' }}</textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary">Send Reply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".modal").forEach(function (modalEl) {
+      if (modalEl.parentElement !== document.body) {
+        document.body.appendChild(modalEl);
+      }
+      modalEl.addEventListener("shown.bs.modal", function () {
+        modalEl.removeAttribute("data-aos");
+        modalEl.classList.remove("aos-animate");
+        var field = modalEl.querySelector("textarea, input[type='text']");
+        if (field) {
+          field.removeAttribute("disabled");
+          field.removeAttribute("readonly");
+          field.focus();
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}
