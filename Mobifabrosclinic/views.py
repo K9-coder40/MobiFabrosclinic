@@ -230,7 +230,7 @@ def sitemap_xml(request):
         ("appointment", "0.9", "weekly"),
         ("contact", "0.7", "monthly"),
     ]
-    base_url = "https://mobifabrosclinic.onrender.com"
+    base_url = "https://mobifabrosclinic-owcl.onrender.com"
     url_entries = []
     for route_name, priority, changefreq in public_routes:
         loc = f"{base_url}{reverse(route_name)}"
@@ -259,6 +259,6 @@ def robots_txt(request):
         "Disallow: /admin_dashboard/",
         "Disallow: /login/",
         "Disallow: /logout/",
-        "Sitemap: https://mobifabrosclinic.onrender.com/sitemap.xml",
+        "Sitemap: https://mobifabrosclinic-owcl.onrender.com/sitemap.xml",
     ]
     return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
