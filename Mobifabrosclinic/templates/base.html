@@ -5,11 +5,36 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta name="description" content="{% block meta_description %}MobiFabros Clinic — Quality medical care, departments, services, and online appointment booking.{% endblock %}">
-  <meta name="google-site-verification" content="ZBkensG8EHVFKgcKF2GNK_NSajSfMQsMWJJhHvGpYIs" />
+  <meta name="description" content="{% block meta_description %}MobiFabros-Clinic — Trusted, affordable medical care, clinical departments, health services, and online appointment booking in Nairobi, Kenya.{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="12_RohOpPjZe6OrBP8JEyKDbVytSicCxCicnHE9AJfg" />
   <link rel="canonical" href="https://mobifabrosclinic.onrender.com{{ request.path }}">
-  <title>{% block title %}MobiFabros-Clinic{% endblock %}</title>
- 
+  <title>{% block title %}MobiFabros-Clinic — Healthcare & Online Appointments{% endblock %}</title>
+
+  <!-- Open Graph & Structured Data -->
+  <meta property="og:site_name" content="MobiFabros-Clinic">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}MobiFabros-Clinic — Healthcare & Online Appointments{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Trusted, affordable medical services, clinical departments, and online appointment booking at MobiFabros-Clinic.{% endblock %}">
+  <meta property="og:url" content="https://mobifabrosclinic.onrender.com{{ request.path }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "MobiFabros-Clinic",
+    "alternateName": ["MobiFabros Clinic", "mobifabrosclinic"],
+    "url": "https://mobifabrosclinic.onrender.com/",
+    "telephone": "+254-114-376-853",
+    "email": "info@mobifabrosclinic.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nairobi",
+      "addressCountry": "KE"
+    },
+    "description": "Trusted, affordable medical services, clinical departments, and online appointment scheduling at MobiFabros-Clinic."
+  }
+  </script>
 
   <!-- Favicons -->
   <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
@@ -123,7 +148,7 @@
           <a href="{% url 'index' %}" class="logo d-flex align-items-center mb-3 text-decoration-none">
             <span class="sitename text-primary fs-4 fw-bold">MobiFabros-Clinic</span>
           </a>
-          <p class="text-dark">No one should have to travel far for great care. Mobifabros Clinic brings trusted, affordable medical services right to our community.</p>
+          <p class="text-light">No one should have to travel far for great care. Mobifabros Clinic brings trusted, affordable medical services right to our community.</p>
 
           <!-- Social Links -->
           <div class="social-links d-flex gap-2 mt-3">
@@ -165,7 +190,7 @@
 
     <!-- Copyright Bar -->
     <div class="container copyright text-center mt-5 pt-3 border-top border-secondary border-opacity-25 position-relative" style="z-index: 2;">
-      <p class="text-dark">&copy; <span>Copyright</span> <strong class="px-1 text-dark">MobiFabros-Clinic</strong> <span>All Rights Reserved</span></p>
+      <p class="text-light">&copy; <span>Copyright</span> <strong class="px-1 text-light">MobiFabros-Clinic</strong> <span>All Rights Reserved</span></p>
     </div>
   </footer>
   <!-- End Footer -->
