@@ -33,11 +33,11 @@ DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
-    "mobifabrosclinic.onrender.com",
+    "mobifabrosclinic-owcl.onrender.com",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://mobifabrosclinic.onrender.com",
+    "https://mobifabrosclinic-owcl.onrender.com",
 ]
 
 
